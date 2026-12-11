@@ -1,0 +1,14 @@
+q01 PASS  attempts=1  What was total revenue in 2025?
+q02 PASS  attempts=1  Which product category generated the most revenue overall, and how much?
+q03 PASS  attempts=1  How many orders were cancelled in 2026?
+q04 PASS  attempts=1  Who are the top 5 customers by revenue? Give their name and revenue.
+q05 PASS  attempts=1  What is the gross margin rate (in %) for the Security category?
+q06 PASS  attempts=1  What is the total amount of overdue unpaid invoices?
+q07 PASS  attempts=1  Which governorate has the most customers, and how many?
+q08 PASS  attempts=1  Show monthly revenue for 2026.
+q09 PASS  attempts=1  What is the average number of days customers take to pay an invoice?
+q10 PASS  attempts=1  Which sales rep brought in the most revenue in 2026, and how much?
+q11 PASS  attempts=1  How much revenue came from the Enterprise segment versus SME in 2025?
+q12 PASS  attempts=1  How many customers placed no order in 2026?
+
+Execution accuracy: 12/12  tokens in/out: 91346/13840  calls: 95

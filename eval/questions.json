@@ -1,0 +1,62 @@
+[
+ {
+  "id": "q01",
+  "question": "What was total revenue in 2025?",
+  "gold": "SELECT ROUND(SUM(ol.quantity*ol.unit_price*(1-ol.discount_pct)),2) FROM order_lines ol JOIN sales_orders o USING(order_id) WHERE o.status<>'cancelled' AND strftime('%Y',o.order_date)='2025'"
+ },
+ {
+  "id": "q02",
+  "question": "Which product category generated the most revenue overall, and how much?",
+  "gold": "SELECT p.category, ROUND(SUM(ol.quantity*ol.unit_price*(1-ol.discount_pct)),2) r FROM order_lines ol JOIN products p USING(product_id) JOIN sales_orders o USING(order_id) WHERE o.status<>'cancelled' GROUP BY p.category ORDER BY r DESC LIMIT 1"
+ },
+ {
+  "id": "q03",
+  "question": "How many orders were cancelled in 2026?",
+  "gold": "SELECT COUNT(*) FROM sales_orders WHERE status='cancelled' AND strftime('%Y',order_date)='2026'"
+ },
+ {
+  "id": "q04",
+  "question": "Who are the top 5 customers by revenue? Give their name and revenue.",
+  "gold": "SELECT c.name, ROUND(SUM(ol.quantity*ol.unit_price*(1-ol.discount_pct)),2) r FROM order_lines ol JOIN sales_orders o USING(order_id) JOIN customers c USING(customer_id) WHERE o.status<>'cancelled' GROUP BY c.customer_id ORDER BY r DESC LIMIT 5"
+ },
+ {
+  "id": "q05",
+  "question": "What is the gross margin rate (in %) for the Security category?",
+  "gold": "SELECT ROUND(100.0*(SUM(ol.quantity*ol.unit_price*(1-ol.discount_pct))-SUM(ol.quantity*p.unit_cost))/SUM(ol.quantity*ol.unit_price*(1-ol.discount_pct)),2) FROM order_lines ol JOIN products p USING(product_id) JOIN sales_orders o USING(order_id) WHERE o.status<>'cancelled' AND p.category='Security'"
+ },
+ {
+  "id": "q06",
+  "question": "What is the total amount of overdue unpaid invoices?",
+  "gold": "SELECT ROUND(SUM(amount),2) FROM invoices WHERE paid_date IS NULL AND due_date<'2026-12-01'"
+ },
+ {
+  "id": "q07",
+  "question": "Which governorate has the most customers, and how many?",
+  "gold": "SELECT governorate, COUNT(*) n FROM customers GROUP BY governorate ORDER BY n DESC LIMIT 1"
+ },
+ {
+  "id": "q08",
+  "question": "Show monthly revenue for 2026.",
+  "gold": "SELECT strftime('%Y-%m',o.order_date) m, ROUND(SUM(ol.quantity*ol.unit_price*(1-ol.discount_pct)),2) FROM order_lines ol JOIN sales_orders o USING(order_id) WHERE o.status<>'cancelled' AND strftime('%Y',o.order_date)='2026' GROUP BY m ORDER BY m"
+ },
+ {
+  "id": "q09",
+  "question": "What is the average number of days customers take to pay an invoice?",
+  "gold": "SELECT ROUND(AVG(julianday(paid_date)-julianday(invoice_date)),2) FROM invoices WHERE paid_date IS NOT NULL"
+ },
+ {
+  "id": "q10",
+  "question": "Which sales rep brought in the most revenue in 2026, and how much?",
+  "gold": "SELECT o.sales_rep, ROUND(SUM(ol.quantity*ol.unit_price*(1-ol.discount_pct)),2) r FROM order_lines ol JOIN sales_orders o USING(order_id) WHERE o.status<>'cancelled' AND strftime('%Y',o.order_date)='2026' GROUP BY o.sales_rep ORDER BY r DESC LIMIT 1"
+ },
+ {
+  "id": "q11",
+  "question": "How much revenue came from the Enterprise segment versus SME in 2025?",
+  "gold": "SELECT c.segment, ROUND(SUM(ol.quantity*ol.unit_price*(1-ol.discount_pct)),2) FROM order_lines ol JOIN sales_orders o USING(order_id) JOIN customers c USING(customer_id) WHERE o.status<>'cancelled' AND strftime('%Y',o.order_date)='2025' AND c.segment IN ('Enterprise','SME') GROUP BY c.segment ORDER BY c.segment"
+ },
+ {
+  "id": "q12",
+  "question": "How many customers placed no order in 2026?",
+  "gold": "SELECT COUNT(*) FROM customers c WHERE NOT EXISTS (SELECT 1 FROM sales_orders o WHERE o.customer_id=c.customer_id AND strftime('%Y',o.order_date)='2026')"
+ }
+]

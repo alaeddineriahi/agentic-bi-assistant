@@ -1,0 +1,97 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "questions": 12,
+  "passed": 12,
+  "execution_accuracy": 1.0,
+  "usage": {
+    "input_tokens": 91346,
+    "output_tokens": 13840,
+    "calls": 95
+  },
+  "results": [
+    {
+      "id": "q01",
+      "question": "What was total revenue in 2025?",
+      "pass": true,
+      "sql_attempts": 1,
+      "seconds": 16.1
+    },
+    {
+      "id": "q02",
+      "question": "Which product category generated the most revenue overall, and how much?",
+      "pass": true,
+      "sql_attempts": 1,
+      "seconds": 17.3
+    },
+    {
+      "id": "q03",
+      "question": "How many orders were cancelled in 2026?",
+      "pass": true,
+      "sql_attempts": 1,
+      "seconds": 53.6
+    },
+    {
+      "id": "q04",
+      "question": "Who are the top 5 customers by revenue? Give their name and revenue.",
+      "pass": true,
+      "sql_attempts": 1,
+      "seconds": 7.1
+    },
+    {
+      "id": "q05",
+      "question": "What is the gross margin rate (in %) for the Security category?",
+      "pass": true,
+      "sql_attempts": 1,
+      "seconds": 53.5
+    },
+    {
+      "id": "q06",
+      "question": "What is the total amount of overdue unpaid invoices?",
+      "pass": true,
+      "sql_attempts": 1,
+      "seconds": 53.7
+    },
+    {
+      "id": "q07",
+      "question": "Which governorate has the most customers, and how many?",
+      "pass": true,
+      "sql_attempts": 1,
+      "seconds": 9.4
+    },
+    {
+      "id": "q08",
+      "question": "Show monthly revenue for 2026.",
+      "pass": true,
+      "sql_attempts": 1,
+      "seconds": 40.1
+    },
+    {
+      "id": "q09",
+      "question": "What is the average number of days customers take to pay an invoice?",
+      "pass": true,
+      "sql_attempts": 1,
+      "seconds": 25.8
+    },
+    {
+      "id": "q10",
+      "question": "Which sales rep brought in the most revenue in 2026, and how much?",
+      "pass": true,
+      "sql_attempts": 1,
+      "seconds": 18.8
+    },
+    {
+      "id": "q11",
+      "question": "How much revenue came from the Enterprise segment versus SME in 2025?",
+      "pass": true,
+      "sql_attempts": 1,
+      "seconds": 42.4
+    },
+    {
+      "id": "q12",
+      "question": "How many customers placed no order in 2026?",
+      "pass": true,
+      "sql_attempts": 1,
+      "seconds": 41.6
+    }
+  ]
+}

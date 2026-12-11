@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+pip.log
+data/
+reports/eval/
+reports/chart_*.png
+reports/audit.jsonl
+reports/eval_audit.jsonl
+.pytest_cache/
+.env
